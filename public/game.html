@@ -371,6 +371,7 @@
             position: relative;
             display: grid;
             min-width: 0;
+            height: 36px;
             aspect-ratio: 1;
             place-items: center;
             overflow: hidden;
@@ -722,12 +723,19 @@
             }
 
             .cell {
+                height: calc((100vw - 52px) / 11);
                 border-radius: 3px;
             }
 
             .intel-panel {
                 gap: 10px;
                 margin-top: 10px;
+            }
+        }
+
+        @supports (aspect-ratio: 1 / 1) {
+            .cell {
+                height: auto;
             }
         }
 
@@ -779,7 +787,34 @@
             <button class="tab-btn" type="button" data-board="target">敌方海域</button>
         </nav>
 
-        <section class="boards…415 tokens truncated…picker" aria-label="打击记录模式">
+        <section class="boards" aria-label="海战棋盘">
+            <article id="mineCard" class="board-card active" data-board-card="mine">
+                <div class="board-head">
+                    <div>
+                        <span class="board-kicker">DEFENCE / 防守</span>
+                        <h2>我的海域</h2>
+                    </div>
+                    <span id="myFleetStats" class="stats">舰体 0 格</span>
+                </div>
+                <p id="mineNote" class="board-note">点格子自由标记舰体，再点一次取消；你可以按自己的规则摆阵。</p>
+                <div id="myGrid" class="grid" role="grid" aria-label="我的海域棋盘"></div>
+                <div class="legend" aria-label="我的海域图例">
+                    <span class="legend-item"><i class="legend-swatch ship-key"></i>舰体</span>
+                    <span class="legend-item"><i class="legend-swatch hit-key"></i>命中</span>
+                    <span class="legend-item"><i class="legend-swatch miss-key"></i>落空</span>
+                </div>
+            </article>
+
+            <article id="targetCard" class="board-card" data-board-card="target">
+                <div class="board-head">
+                    <div>
+                        <span class="board-kicker">OFFENCE / 进攻</span>
+                        <h2>敌方海域</h2>
+                    </div>
+                    <span id="targetStats" class="stats">命中 0 · 落空 0</span>
+                </div>
+                <p id="targetNote" class="board-note">锁定布阵后，先选朋友反馈的结果，再点你刚刚报出的坐标。</p>
+                <div class="mode-picker" aria-label="打击记录模式">
                     <button class="mode-btn active" type="button" data-mode="hit" aria-pressed="true">× 记为命中</button>
                     <button class="mode-btn" type="button" data-mode="miss" aria-pressed="false">○ 记为落空</button>
                     <button class="mode-btn" type="button" data-mode="erase" aria-pressed="false">擦除记录</button>
@@ -900,7 +935,13 @@
         }
 
         function countMatrix(matrix, value) {
-            return matrix.flat().filter((cell) => cell === value).length;
+            let count = 0;
+            for (let row = 0; row < matrix.length; row++) {
+                for (let col = 0; col < matrix[row].length; col++) {
+                    if (matrix[row][col] === value) count++;
+                }
+            }
+            return count;
         }
 
         function showToast(message) {
@@ -929,7 +970,7 @@
         function renderGrid(containerId, side) {
             const container = document.getElementById(containerId);
             const fragment = document.createDocumentFragment();
-            container.replaceChildren();
+            container.innerHTML = '';
 
             const corner = document.createElement('div');
             corner.className = 'cell header';
@@ -1125,7 +1166,7 @@
             }
 
             lastAction.className = 'last-action-main';
-            lastAction.replaceChildren();
+            lastAction.innerHTML = '';
 
             const coord = document.createElement('span');
             coord.className = 'coord-chip';
@@ -1163,7 +1204,8 @@
                 list.appendChild(item);
             });
             logContent.className = '';
-            logContent.replaceChildren(list);
+            logContent.innerHTML = '';
+            logContent.appendChild(list);
         }
 
         function renderAll() {
@@ -1262,5 +1304,3 @@
     </script>
 </body>
 </html>
-
-
