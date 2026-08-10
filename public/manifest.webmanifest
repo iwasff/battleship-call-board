@@ -1,0 +1,11 @@
+{
+  "name": "海战棋 · 通话棋盘",
+  "short_name": "海战棋",
+  "description": "边通话边摆阵、报坐标、记录命中结果。",
+  "start_url": "/game.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071521",
+  "theme_color": "#071521",
+  "orientation": "any"
+}
